@@ -1,0 +1,25 @@
+{
+  "wallets": [
+    {
+      "type": "gift",
+      "balance": {"value": 40},
+      "dailyAvailableBalance": {"value": 40},
+      "isActivated": true,
+      "archivedAt": null
+    },
+    {
+      "type": "meal_voucher",
+      "balance": {"value": 12},
+      "dailyAvailableBalance": {"value": 12},
+      "isActivated": true,
+      "archivedAt": "2026-06-30T00:00:00Z"
+    },
+    {
+      "type": "meal_voucher",
+      "balance": {"value": 115},
+      "dailyAvailableBalance": {"value": 0},
+      "isActivated": true,
+      "archivedAt": null
+    }
+  ]
+}

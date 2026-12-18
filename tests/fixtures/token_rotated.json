@@ -1,0 +1,8 @@
+{
+  "access_token": "fake-access-token-2",
+  "token_type": "Bearer",
+  "expires_in": 1800,
+  "refresh_token": "fake-refresh-token-2",
+  "scope": "public",
+  "created_at": 1700001800
+}

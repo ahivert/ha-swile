@@ -1,0 +1,5 @@
+{
+  "error": "missing_authentication_code",
+  "error_description": "An authentication code is required.",
+  "channels": ["sms", "whatsapp", "rcs", "email"]
+}

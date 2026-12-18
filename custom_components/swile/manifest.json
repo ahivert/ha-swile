@@ -1,0 +1,13 @@
+{
+  "domain": "swile",
+  "name": "Swile",
+  "codeowners": ["@ahivert"],
+  "config_flow": true,
+  "documentation": "https://github.com/ahivert/ha-swile",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/ahivert/ha-swile/issues",
+  "loggers": ["custom_components.swile"],
+  "requirements": [],
+  "version": "0.1.0"
+}

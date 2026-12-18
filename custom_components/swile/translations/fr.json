@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Swile",
+        "description": "Connectez-vous avec votre compte Swile. Swile vous enverra un code par SMS.",
+        "data": {
+          "email": "E-mail",
+          "password": "Mot de passe",
+          "name": "Nom (facultatif)"
+        },
+        "data_description": {
+          "password": "Utilisé uniquement pour la connexion. Il n'est pas enregistré.",
+          "name": "Affiché après « Swile » dans Home Assistant, par exemple « Swile Anthony ». Par défaut, votre e-mail."
+        }
+      },
+      "code": {
+        "title": "Code SMS",
+        "description": "Saisissez le code que Swile vient de vous envoyer par SMS.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se reconnecter à Swile",
+        "description": "Swile n'accepte plus la session enregistrée pour {name}. Reconnectez-vous ; Swile vous enverra un nouveau code par SMS.",
+        "data": {
+          "email": "E-mail",
+          "password": "Mot de passe"
+        },
+        "data_description": {
+          "password": "Utilisé uniquement pour la connexion. Il n'est pas enregistré."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Swile a refusé cet e-mail ou ce mot de passe.",
+      "invalid_code": "Ce code est invalide ou expiré. S'il échoue encore, fermez cette fenêtre et recommencez.",
+      "cannot_connect": "Impossible de joindre Swile. Réessayez plus tard."
+    },
+    "abort": {
+      "already_configured": "Ce compte Swile est déjà configuré.",
+      "invalid_auth": "Swile a refusé l'accès qu'il vient d'accorder. Réessayez plus tard.",
+      "cannot_connect": "Impossible de joindre Swile. Réessayez plus tard.",
+      "no_meal_voucher_wallet": "Ce compte n'a aucun portefeuille Titres-Restaurant actif.",
+      "reauth_successful": "La reconnexion a réussi.",
+      "unique_id_mismatch": "Il s'agit d'un autre compte Swile que celui à reconnecter. Connectez-vous avec le compte d'origine."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": {
+        "name": "Total"
+      },
+      "today": {
+        "name": "Aujourd'hui"
+      }
+    }
+  }
+}

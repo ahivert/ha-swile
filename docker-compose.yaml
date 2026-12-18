@@ -1,0 +1,15 @@
+# Throwaway Home Assistant for testing the integration: `docker compose up`,
+# then open http://localhost:8123. State lives in ./.ha-config (git-ignored).
+# Custom components are not hot-reloaded: `docker compose restart` after a change.
+services:
+  homeassistant:
+    container_name: homeassistant-swile-dev
+    image: homeassistant/home-assistant:stable
+    ports:
+      - "8123:8123"
+    environment:
+      - TZ=Europe/Paris
+    volumes:
+      - ./.ha-config:/config
+      - ./dev/configuration.yaml:/config/configuration.yaml:ro
+      - ./custom_components:/config/custom_components:ro

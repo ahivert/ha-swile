@@ -1,0 +1,60 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Swile",
+        "description": "Sign in with your Swile account. Swile will send you a code by SMS.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "name": "Name (optional)"
+        },
+        "data_description": {
+          "password": "Only used to sign in. It is not stored.",
+          "name": "Shown after \"Swile\" in Home Assistant, e.g. \"Swile Anthony\". Defaults to your email."
+        }
+      },
+      "code": {
+        "title": "SMS code",
+        "description": "Enter the code Swile just sent you by SMS.",
+        "data": {
+          "code": "Code"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Swile again",
+        "description": "Swile no longer accepts the saved session for {name}. Sign in again; Swile will send you a new code by SMS.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        },
+        "data_description": {
+          "password": "Only used to sign in. It is not stored."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Swile rejected this email or password.",
+      "invalid_code": "This code is invalid or expired. If it keeps failing, close this dialog and start again.",
+      "cannot_connect": "Cannot reach Swile. Try again later."
+    },
+    "abort": {
+      "already_configured": "This Swile account is already configured.",
+      "invalid_auth": "Swile rejected the access it just granted. Try again later.",
+      "cannot_connect": "Cannot reach Swile. Try again later.",
+      "no_meal_voucher_wallet": "This account has no active meal voucher wallet.",
+      "reauth_successful": "Re-authentication was successful.",
+      "unique_id_mismatch": "This is a different Swile account from the one being re-authenticated. Sign in with the original account."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": {
+        "name": "Total"
+      },
+      "today": {
+        "name": "Today"
+      }
+    }
+  }
+}
