@@ -28,7 +28,7 @@ across accounts, push notifications (FCM), submission to HA core, a separate PyP
    by HA). The integration follows the official Home Assistant developer docs
    (https://contributors.home-assistant.io) so that it can be published through HACS later; where
    the docs and this spec disagree, the docs win.
-2. Polling every 15 minutes (`cloud_polling`).
+2. Polling every hour (`cloud_polling`). Not user-configurable: Home Assistant guidance says the interval is the developer's choice (https://contributors.home-assistant.io/core/quality-scale/appropriate-polling/). Users who want another schedule disable polling and use an automation with `homeassistant.update_entity` (see README).
 3. One `meal_voucher` wallet per account. If several are returned, use the first activated,
    non-archived one (see Open Questions).
 4. Swile's web client id and `x-api-key` are public constants shipped in their web app; they live as
@@ -133,7 +133,7 @@ ha-swile/
     __init__.py        entry setup/unload, coordinator wiring
     manifest.json      see "Manifest" below
     config_flow.py     user -> code -> create entry; reauth
-    coordinator.py     DataUpdateCoordinator (15 min), token refresh + persistence
+    coordinator.py     DataUpdateCoordinator (1 h), token refresh + persistence
     api.py             Swile client: no HA imports, aiohttp only
     sensor.py          Total + Today
     const.py           domain, constants (client id, api key, intervals)

@@ -19,7 +19,38 @@ Add the integration once per account: several accounts can live in the same Home
 with its own device. Only the meal voucher wallet is supported (no gift or mobility wallets,
 no transactions, no history).
 
-Values are refreshed every 15 minutes.
+Values are refreshed every hour (see [Refreshing](#refreshing) to change that or to refresh on demand).
+
+## Refreshing
+
+Swile is polled **once an hour**: your balance rarely changes, and polling a private API more often
+than needed is not kind to it.
+
+- **Refresh now** (for example right after paying): call the built-in `homeassistant.update_entity`
+  action on one of the sensors, from Developer tools, a dashboard button, a script or an
+  automation. One sensor refreshes both.
+- **Another schedule**: turn off the automatic polling of the integration (Settings → Devices &
+  services → Swile → the menu of the entry → System options → *Enable polling for updates*), then
+  trigger the refresh yourself. For example, every hour during the day only:
+
+  ```yaml
+  automation:
+    - alias: Refresh Swile hourly during the day
+      triggers:
+        - trigger: time_pattern
+          minutes: 0
+      conditions:
+        - condition: time
+          after: "07:00:00"
+          before: "21:00:00"
+      actions:
+        - action: homeassistant.update_entity
+          target:
+            entity_id: sensor.swile_my_name_total
+  ```
+
+  Home Assistant's guidance is that the polling interval is not a setting of the integration; an
+  automation is the documented way to get a custom one.
 
 ## Installation
 

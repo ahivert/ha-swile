@@ -53,7 +53,7 @@ Dependencies: T4. Files: `config_flow.py`, `translations/en.json`, `tests/test_c
 
 ### [x] T6: Coordinator, setup/unload, `Total` + `Today` sensors  (M)
 Dependencies: T5. Files: `__init__.py`, `coordinator.py`, `sensor.py`, `translations/en.json`, `tests/test_{coordinator,sensor}.py`.
-- [x] Coordinator: `config_entry` passed, 15 min interval, client built on `async_get_clientsession(hass)`, `entry.runtime_data`
+- [x] Coordinator: `config_entry` passed, 1 h interval (was 15 min), client built on `async_get_clientsession(hass)`, `entry.runtime_data`
 - [x] `on_tokens` callback writes the rotated tokens to the config entry
 - [x] Sensors per SPEC (monetary, EUR, `total` / no state class, `has_entity_name`, `translation_key`, unique ids, device)
 - [x] Verify: `uv run pytest -q`; entry setup and unload tested; tokens persisted in a test
@@ -90,7 +90,7 @@ Dependencies: T8. Files: `.github/workflows/{hassfest,validate,ci}.yml`.
 - [x] hassfest and `hacs/action` (`category: integration`) workflows as in the official docs, versions pinned, no `ignore:`
 - [x] CI job runs ruff, mypy, pytest
 - [x] Release checklist in the README or a short doc: GitHub release (not only a tag), repo description and topics
-- [ ] Verify: workflows pass on a pushed branch (needs the user's go-ahead to push)
+- [x] Verify: workflows pass on a pushed branch (hassfest, HACS, CI all green on the first push to main)
 
 ### Checkpoint D: ready to use
 - [ ] SPEC success criterion 8 passes

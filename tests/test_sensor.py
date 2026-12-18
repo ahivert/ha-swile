@@ -10,6 +10,7 @@ from homeassistant.const import CURRENCY_EURO
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 from pytest_homeassistant.test_util.aiohttp import (
@@ -99,10 +100,10 @@ async def test_one_device_per_account(
     assert len(entries) == 2
 
 
-async def test_polls_every_15_minutes(
+async def test_polls_every_hour(
     hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
 ) -> None:
-    assert timedelta(minutes=15) == UPDATE_INTERVAL
+    assert timedelta(hours=1) == UPDATE_INTERVAL
     after_spend = {
         "wallets": [
             {
@@ -255,3 +256,34 @@ async def test_entity_ids_are_scoped_with_swile(
 
     assert entity_id(hass, "total") == "sensor.swile_user_example_com_total"
     assert entity_id(hass, "today") == "sensor.swile_user_example_com_today"
+
+
+async def test_update_entity_action_refreshes_on_demand(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
+    """The README tells users to call `homeassistant.update_entity`."""
+    after_spend = {
+        "wallets": [
+            {
+                "type": "meal_voucher",
+                "balance": {"value": 90},
+                "dailyAvailableBalance": {"value": 5},
+                "isActivated": True,
+                "archivedAt": None,
+            }
+        ]
+    }
+    script_responses(aioclient_mock, "get", WALLETS_URL, WALLETS, (200, after_spend))
+    assert await async_setup_component(hass, "homeassistant", {})
+    await setup(hass, make_entry())
+
+    await hass.services.async_call(
+        "homeassistant",
+        "update_entity",
+        {"entity_id": entity_id(hass, "total")},
+        blocking=True,
+    )
+    await hass.async_block_till_done()
+
+    assert float(hass.states.get(entity_id(hass, "total")).state) == 90
+    assert float(hass.states.get(entity_id(hass, "today")).state) == 5
