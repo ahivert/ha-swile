@@ -56,9 +56,14 @@ than needed is not kind to it.
 
 ### With HACS (custom repository)
 
-1. In HACS, open the menu and choose **Custom repositories**.
-2. Add `https://github.com/ahivert/ha-swile` with the category **Integration**.
-3. Install **Swile** and restart Home Assistant.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ahivert&repository=ha-swile&category=integration)
+
+Click the button above, add the repository, install **Swile** and restart Home Assistant. It
+opens the repository in your own Home Assistant (you need HACS, or Home Assistant 2026.11 or newer
+where it is built in, and [My Home Assistant](https://my.home-assistant.io/) set up).
+
+To do it by hand instead: in HACS open the menu, choose **Custom repositories**, add
+`https://github.com/ahivert/ha-swile` with the category **Integration**, then install **Swile**.
 
 ### Manually
 
@@ -67,7 +72,9 @@ of your Home Assistant configuration, then restart Home Assistant.
 
 ## Setup
 
-1. Go to **Settings → Devices & services → Add integration** and pick **Swile**.
+[![Open your Home Assistant instance and start setting up the Swile integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=swile)
+
+1. Click the button above, or go to **Settings → Devices & services → Add integration** and pick **Swile**.
 2. Enter the email and password of your Swile account. You can also give the account a name
    (shown after "Swile"); it defaults to your email.
 3. Swile sends you a code by SMS. Enter it.
